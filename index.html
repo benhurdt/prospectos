@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0d0d0d">
+<title>Prospecções — Benhur Tecnologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0d;--surface:#141414;--surface2:#1c1c1c;--surface3:#242424;
+  --border:#2a2a2a;--border2:#333;
+  --text:#f0ece8;--text2:#9a9490;--text3:#555;
+  --verde:#22c55e;--verde-bg:rgba(34,197,94,.08);--verde-bd:rgba(34,197,94,.2);
+  --azul:#60a5fa;--azul-bg:rgba(96,165,250,.08);--azul-bd:rgba(96,165,250,.2);
+  --amber:#f59e0b;--amber-bg:rgba(245,158,11,.08);--amber-bd:rgba(245,158,11,.2);
+  --rosa:#e879a0;--rosa-bg:rgba(232,121,160,.08);--rosa-bd:rgba(232,121,160,.2);
+  --verm:#f87171;--verm-bg:rgba(248,113,113,.08);--verm-bd:rgba(248,113,113,.2);
+  --wpp:#25d366;--r:8px;--rlg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg)}
+body{font-family:'Inter',sans-serif;color:var(--text);font-size:14px;line-height:1.5}
+
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hdr-logo{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--text);white-space:nowrap}
+.hdr-logo span{color:var(--amber)}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.btn-novo{background:var(--amber);color:#000;border:none;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;padding:7px 14px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.kpi{padding:10px 12px;border-right:1px solid var(--border);text-align:center}
+.kpi:last-child{border-right:none}
+.kpi-val{font-size:20px;font-weight:800;line-height:1}
+.kpi-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+.filtros{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 12px;display:flex;gap:5px;flex-wrap:wrap;overflow-x:auto}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{background:var(--surface2);border:1px solid var(--border);color:var(--text2);font-size:11px;font-weight:600;padding:5px 11px;border-radius:20px;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.filtro.ativo{background:var(--amber);border-color:var(--amber);color:#000}
+
+.main{padding:10px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);margin-bottom:7px;overflow:hidden;transition:border-color .15s}
+.card-top{padding:12px 13px 9px;display:flex;align-items:flex-start;gap:9px}
+.card-nicho-icon{width:34px;height:34px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.card-info{flex:1;min-width:0}
+.card-nome{font-size:13px;font-weight:700;color:var(--text);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-cidade{font-size:10px;color:var(--text3);margin-bottom:4px}
+.card-tel{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--azul);font-weight:500}
+.card-desc{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-obs-preview{font-size:11px;color:var(--amber);margin-top:3px}
+.status-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:10px;flex-shrink:0;cursor:pointer;border:1px solid}
+.s-novo{background:var(--surface2);color:var(--text3);border-color:var(--border)}
+.s-enviado{background:var(--azul-bg);color:var(--azul);border-color:var(--azul-bd)}
+.s-respondeu{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)}
+.s-agendou{background:var(--rosa-bg);color:var(--rosa);border-color:var(--rosa-bd)}
+.s-fechou{background:var(--verde-bg);color:var(--verde);border-color:var(--verde-bd)}
+.s-descartado{background:var(--verm-bg);color:var(--verm);border-color:var(--verm-bd)}
+
+.card-btns{display:flex;gap:0;border-top:1px solid var(--border)}
+.card-btn{flex:1;padding:9px 6px;background:transparent;border:none;border-right:1px solid var(--border);color:var(--text2);font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:500}
+.card-btn:last-child{border-right:none}
+.card-btn:hover{background:var(--surface2);color:var(--text)}
+.card-btn.wpp:hover{background:rgba(37,211,102,.08);color:var(--wpp)}
+.card-btn.sf:hover{background:var(--amber-bg);color:var(--amber)}
+.card-btn.bia:hover{background:var(--rosa-bg);color:var(--rosa)}
+.card-btn.site:hover{background:rgba(96,165,250,.08);color:#60a5fa}
+.card-btn.lea:hover{background:rgba(59,130,246,.1);color:#3b7ae8}
+.card-btn.rex:hover{background:rgba(232,93,26,.1);color:#e85d1a}
+
+.ssel{display:none;padding:9px 13px;border-top:1px solid var(--border);background:var(--surface2);flex-wrap:wrap;gap:5px}
+.ssel.open{display:flex}
+.s-opt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 11px;border-radius:10px;cursor:pointer;border:1px solid;transition:opacity .15s}
+.s-opt:hover{opacity:.8}
+
+.card-obs-panel{display:none;padding:8px 13px 11px;border-top:1px solid var(--border)}
+.card-obs-panel.open{display:block}
+.obs-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.card-obs-panel textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;color:var(--text);font-family:'Inter',sans-serif;font-size:12px;resize:vertical;min-height:56px;outline:none}
+.card-obs-panel textarea:focus{border-color:var(--amber)}
+
+/* MODAL MENSAGEM */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.modal-box{background:var(--surface);width:100%;max-width:600px;border-radius:14px 14px 0 0;padding:18px 18px 28px;animation:slideUp .22s ease}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal-handle{display:block;width:32px;height:3px;background:var(--border2);border-radius:2px;margin:0 auto 14px}
+.modal-titulo{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--text)}
+.modal-sub{font-size:11px;color:var(--text3);margin-bottom:12px}
+.msg-preview{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-size:12px;color:var(--text2);line-height:1.7;white-space:pre-wrap;max-height:260px;overflow-y:auto;margin-bottom:12px}
+.modal-btns{display:flex;gap:8px}
+.mbtn{flex:1;padding:11px;border:none;border-radius:var(--r);font-family:'Inter',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:opacity .15s}
+.mbtn.wpp{background:var(--wpp);color:#fff}
+.mbtn.cancel{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.mbtn:hover{opacity:.88}
+
+/* MODAL NOVO CONTATO */
+.form-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:300;display:none;align-items:flex-end;justify-content:center}
+.form-overlay.open{display:flex}
+.form-box{background:var(--surface);width:100%;max-width:600px;border-radius:14px 14px 0 0;max-height:90vh;overflow-y:auto;padding:18px 18px 32px;animation:slideUp .22s ease}
+.form-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.form-close{background:var(--surface2);border:1px solid var(--border);color:var(--text2);width:28px;height:28px;border-radius:var(--r);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.field{margin-bottom:11px}
+.field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);display:block;margin-bottom:5px}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:9px 11px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--amber)}
+.field select option{background:var(--surface)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-salvar{width:100%;background:var(--amber);color:#000;border:none;border-radius:var(--r);padding:12px;font-family:'Inter',sans-serif;font-weight:700;font-size:14px;cursor:pointer;margin-top:6px}
+
+.empty{text-align:center;padding:36px 16px;color:var(--text3);font-size:13px}
+.empty-icon{font-size:32px;margin-bottom:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:12px;font-weight:700;padding:8px 18px;border-radius:20px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-logo">Prospecções · <span>Benhur Tecnologia</span></div>
+  </div>
+  <div class="hdr-right">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)" id="hdr-data"></div>
+    <button class="btn-novo" onclick="exportarDados()" title="Exportar dados" style="background:var(--surface2);color:var(--text2)">📤 Exportar</button>
+    <button class="btn-novo" onclick="document.getElementById('importInput').click()" title="Importar dados" style="background:var(--surface2);color:var(--text2)">📥 Importar</button>
+    <input type="file" id="importInput" accept=".json" style="display:none" onchange="importarDados(event)">
+    <button class="btn-novo" onclick="abrirFormNovo()">+ Contato</button>
+  </div>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<!-- BUSCA -->
+<div style="padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--border)">
+  <input id="busca-input" type="text" placeholder="🔍 Buscar por nome..."
+    oninput="setBusca(this.value)"
+    style="width:100%;background:var(--surface2);border:1px solid var(--border);
+    border-radius:20px;padding:7px 14px;color:var(--text);font-family:inherit;
+    font-size:13px;outline:none;transition:border-color .2s"
+    onfocus="this.style.borderColor='var(--amber)'"
+    onblur="this.style.borderColor='var(--border)'">
+</div>
+
+<!-- FILTROS STATUS -->
+<div style="padding:6px 12px 0;background:var(--surface);
+  border-bottom:1px solid var(--border)">
+  <div style="font-size:9px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--text3);margin-bottom:5px">Status</div>
+  <div class="filtros" id="filtros-status"></div>
+</div>
+
+<!-- FILTROS NICHO -->
+<div style="padding:6px 12px 8px;background:var(--surface);
+  border-bottom:1px solid var(--border)">
+  <div style="font-size:9px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--text3);margin-bottom:5px">Atividade</div>
+  <div class="filtros" id="filtros-nicho"></div>
+</div>
+
+<!-- FILTRO CIDADE -->
+<div style="padding:6px 12px 8px;background:var(--surface);border-bottom:1px solid var(--border)">
+  <div style="font-size:9px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--text3);margin-bottom:5px">Cidade</div>
+  <div class="filtros" id="filtros-cidade"></div>
+</div>
+
+<div class="main" id="lista"></div>
+
+<!-- MODAL MENSAGEM -->
+<div class="overlay" id="modal-msg">
+  <div class="modal-box">
+    <span class="modal-handle"></span>
+    <div class="modal-titulo" id="msg-titulo"></div>
+    <div class="modal-sub" id="msg-sub"></div>
+    <div class="msg-preview" id="msg-preview"></div>
+    <div class="modal-btns">
+      <button class="mbtn wpp" id="msg-wpp-btn">📱 Abrir WhatsApp</button>
+      <button class="mbtn cancel" onclick="fecharOverlay('modal-msg')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NOVO CONTATO -->
+<div class="form-overlay" id="modal-novo">
+  <div class="form-box">
+    <div class="form-title">
+      <span id="modal-novo-titulo">Adicionar contato</span>
+      <button class="form-close" onclick="fecharOverlay('modal-novo');document.getElementById('fn-edit-id').value='';document.getElementById('modal-novo-titulo').textContent='Adicionar contato'">×</button>
+    </div>
+    <input type="hidden" id="fn-edit-id" value="">
+    <div class="field"><label>Nome *</label><input id="fn-nome" placeholder="Nome da empresa ou pessoa"></div>
+    <div class="field-row">
+      <div class="field"><label>Telefone (somente números)</label><input id="fn-tel" type="tel" placeholder="51999999999"></div>
+      <div class="field"><label>Cidade *</label><input id="fn-cidade" placeholder="Ex: Tramandaí RS"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Nicho *</label>
+        <select id="fn-nicho">
+          <option value="eletrica">⚡ Elétrica</option>
+          <option value="marcenaria">🪵 Marcenaria</option>
+          <option value="hidraulica">🔧 Hidráulica</option>
+          <option value="pintura">🖌️ Pintura</option>
+          <option value="informatica">💻 Informática</option>
+          <option value="engenharia">🏗️ Engenharia</option>
+          <option value="auto_eletrica">🔌 Auto Elétrica</option>
+          <option value="assistencia">🖥️ Assist. Técnica</option>
+          <option value="obras">🏗️ Obras/Reformas</option>
+          <option value="beleza">💇 Salão de Beleza</option>
+          <option value="estetica">💅 Estética</option>
+          <option value="oficina">🔩 Oficina Mecânica</option>
+          <option value="jardinagem">🌿 Jardinagem</option>
+          <option value="madeireira">🪚 Madeireira</option>
+          <option value="advocacia">⚖️ Advocacia</option>
+          <option value="emporio">🛒 Empório/Armazém</option>
+          <option value="lanchonete">🥪 Lanchonete</option>
+          <option value="restaurante">🍽️ Restaurante</option>
+          <option value="pizzaria">🍕 Pizzaria</option>
+          <option value="hamburgueria">🍔 Hamburgueria</option>
+          <option value="eventos">🎉 Eventos</option>
+          <option value="mat_construcao">🧱 Mat. Construção</option>
+          <option value="agropecuaria">🌾 Agropecuária</option>
+          <option value="pousada">🏡 Pousada</option>
+          <option value="armazem">🛒 Armazém/Empório</option>
+          <option value="imobiliaria">🏠 Imobiliária / Corretor</option>
+          <option value="outro">📌 Outro</option>
+        </select>
+      </div>
+      <div class="field"><label>Descrição (opcional)</label><input id="fn-desc" placeholder="Ex: MEI, ativo desde 2015..."></div>
+    </div>
+    <button class="btn-salvar" onclick="salvarNovoContato()">💾 Salvar contato</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LEADS_ALL = [
+  {
+    "id": "m01",
+    "nicho": "marcenaria",
+    "icon": "🪵",
+    "nome": "Caio Marcenaria de Precisão",
+    "cidade": "Osório RS",
+    "tel": "51998782633",
+    "desc": "Micro empresa ativa desde 2008. Fabricação de móveis sob medida.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "m02",
+    "nicho": "marcenaria",
+    "icon": "🪵",
+    "nome": "Marcenaria Cristovão",
+    "cidade": "Osório RS (Atlântida Sul)",
+    "tel": "51992343552",
+    "desc": "Mais de 10 anos. Móveis planejados e esquadrias. Atende todo litoral norte RS.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "m03",
+    "nicho": "marcenaria",
+    "icon": "🪵",
+    "nome": "Jonatas Marceneiro",
+    "cidade": "Osório RS",
+    "tel": "",
+    "desc": "Rua 15 de Novembro, 32. MEI ativo desde 2020.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "m04",
+    "nicho": "marcenaria",
+    "icon": "🪵",
+    "nome": "Buenos Marcenaria",
+    "cidade": "Osório RS",
+    "tel": "",
+    "desc": "Empresa local de marcenaria.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "m05",
+    "nicho": "marcenaria",
+    "icon": "🪵",
+    "nome": "MT Móveis Planejados",
+    "cidade": "Capão da Canoa RS",
+    "tel": "",
+    "desc": "22 anos de mercado. Móveis sob medida.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "e01",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Instaladora Eletrowatts",
+    "cidade": "Capão da Canoa RS",
+    "tel": "51999829694",
+    "desc": "Instalações elétricas em baixa e média tensão. Atende Torres, Capão, Xangri-lá, Osório e Tramandaí.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "e02",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Elétrica Catarinense LTDA",
+    "cidade": "Tramandaí RS",
+    "tel": "5136842060",
+    "desc": "CNPJ 07.918.476/0001-55. Instalações elétricas prediais.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "e03",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Apratto Soluções Elétricas",
+    "cidade": "Capão da Canoa RS",
+    "tel": "",
+    "desc": "Instalações e manutenção elétricas.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "h01",
+    "nicho": "hidraulica",
+    "icon": "🔧",
+    "nome": "SOS Reformas e Pinturas",
+    "cidade": "Tramandaí RS",
+    "tel": "51991652422",
+    "desc": "Pintura, elétrica, hidráulica. Atende todo litoral norte RS.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "h02",
+    "nicho": "hidraulica",
+    "icon": "🔧",
+    "nome": "Hidráulico Tramandaí",
+    "cidade": "Tramandaí RS",
+    "tel": "51998411160",
+    "desc": "Av. Paraguassu, 1640. Elétrica e hidráulica residencial.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "p01",
+    "nicho": "pintura",
+    "icon": "🖌",
+    "nome": "CSM Serviços de Pintura",
+    "cidade": "Litoral Norte RS",
+    "tel": "51980446801",
+    "desc": "Pintura residencial, comercial e predial. Capão, Xangri-lá, Torres, Imbé, Tramandaí.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "i04",
+    "nicho": "informatica",
+    "icon": "💻",
+    "nome": "PC Servis Cell",
+    "cidade": "Capão da Canoa RS",
+    "tel": "51999907085",
+    "desc": "Reparo e manutenção de computadores e celulares.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "i06",
+    "nicho": "informatica",
+    "icon": "💻",
+    "nome": "ASSISTEC Assistência Técnica",
+    "cidade": "Capão da Canoa RS",
+    "tel": "51980373800",
+    "desc": "Eletrônicos em geral.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "i01",
+    "nicho": "informatica",
+    "icon": "💻",
+    "nome": "Up Tecnologia",
+    "cidade": "Capão da Canoa RS",
+    "tel": "",
+    "desc": "Suporte em informática. Manutenção, rede, peças.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "g01",
+    "nicho": "engenharia",
+    "icon": "🏗",
+    "nome": "Construtora da Praia",
+    "cidade": "Tramandaí RS",
+    "tel": "",
+    "desc": "Projetos arquitetônicos e estruturais. Litoral norte RS.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "g02",
+    "nicho": "engenharia",
+    "icon": "🏗",
+    "nome": "Althoff Engenharia",
+    "cidade": "Capão da Canoa RS",
+    "tel": "",
+    "desc": "Arquitetura e engenharia civil.",
+    "origem": "pesquisa"
+  },
+  {
+    "id": "csv001",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Siditec Elétrica",
+    "cidade": "Tramandaí RS",
+    "tel": "51995634495",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv002",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Luiz Goulart",
+    "cidade": "Tramandaí RS",
+    "tel": "51997267816",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv003",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista Eletromar",
+    "cidade": "Tramandaí RS",
+    "tel": "51981435173",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv004",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "WAL Eletrotécnica",
+    "cidade": "Tramandaí RS",
+    "tel": "51995157714",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv005",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "JMA ELÉTRICA e pq. reparos",
+    "cidade": "Tramandaí RS",
+    "tel": "51991380462",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv006",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Jeronimo Engenharia Elétrica - Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51992270692",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv007",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Elétrica Rocha",
+    "cidade": "Tramandaí RS",
+    "tel": "51980575093",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv008",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "A7 Instalações e Manutenção Elétricas,climatização e Hidráulicas e máquinas de lavanderias industriais",
+    "cidade": "Tramandaí RS",
+    "tel": "51995210053",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv009",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "Marido de Aluguel Tramandaí",
+    "cidade": "Tramandaí RS",
+    "tel": "",
+    "desc": "Assistência Técnica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv010",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Point do Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51995522021",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv011",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "MULTSERV | instalação de ar condicionado e manutenção, eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "55996053619",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv012",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Inoveletro instaladora",
+    "cidade": "Tramandaí RS",
+    "tel": "51984450394",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv013",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Dimitri Instalações Elétricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51990127360",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv014",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51996673521",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv015",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista/Volt Manutenções Elétricas e ar condicionado",
+    "cidade": "Tramandaí RS",
+    "tel": "51993662007",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv016",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista Diego",
+    "cidade": "Tramandaí RS",
+    "tel": "54991515665",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv017",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "miranda instalaçoes eletricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51995176546",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv018",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista Mauricio | Litoral RS - 24 Horas",
+    "cidade": "Tramandaí RS",
+    "tel": "51999420766",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv019",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista Porto Alegre Gabriel",
+    "cidade": "Tramandaí RS",
+    "tel": "51981860932",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv020",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Elite tec elétrica residencial",
+    "cidade": "Tramandaí RS",
+    "tel": "51991679500",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv021",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Leco Eletricista Climattização",
+    "cidade": "Tramandaí RS",
+    "tel": "51985521367",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv022",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51980173984",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv023",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "WB Eletric - Instalações Elétricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51983357983",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv024",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Elétrica Dytz",
+    "cidade": "Tramandaí RS",
+    "tel": "51986078441",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv025",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "SG ELÉTRICA E ENERGIA SOLAR",
+    "cidade": "Tramandaí RS",
+    "tel": "51998155436",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv026",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "TELUZ João Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51999835282",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv027",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "RM INSTALADORA ELÉTRICA",
+    "cidade": "Tramandaí RS",
+    "tel": "51995570418",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv028",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "SR Suporte Residencial",
+    "cidade": "Tramandaí RS",
+    "tel": "51981367031",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv029",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Carlos (Gaúcho) Eletricista e restaurador de móveis antigos",
+    "cidade": "Tramandaí RS",
+    "tel": "51981997558",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv030",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Pix Elétrica",
+    "cidade": "Tramandaí RS",
+    "tel": "51999641334",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv031",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "São Borja Serviços",
+    "cidade": "Tramandaí RS",
+    "tel": "51996875503",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv032",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "DB soluções Residenciais",
+    "cidade": "Tramandaí RS",
+    "tel": "51997373707",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv033",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "ELETRICISTA e MATERIAIS Elétricos",
+    "cidade": "Tramandaí RS",
+    "tel": "51981165234",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv034",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "Auto Elétrica JC",
+    "cidade": "Tramandaí RS",
+    "tel": "51989401936",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv035",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Jorge Batatinha eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51995918767",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv036",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Lauro Corrêa eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51984840717",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv037",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "Mecânica e Auto Elétrica Vargas",
+    "cidade": "Tramandaí RS",
+    "tel": "51996373633",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv038",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista Imbé PACHECO Elétrica Residencial",
+    "cidade": "Tramandaí RS",
+    "tel": "51991497290",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv039",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Silveira Soluções Elétricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51995380179",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv040",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Postes Cidreira e Elétrica",
+    "cidade": "Tramandaí RS",
+    "tel": "51995004827",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv041",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "mult prestadora de serviço",
+    "cidade": "Tramandaí RS",
+    "tel": "51985185011",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv042",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Acosta instalações - elétrica e climatização",
+    "cidade": "Tramandaí RS",
+    "tel": "51989819863",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv043",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Claudiomir Eletricista | Litoral Norte",
+    "cidade": "Tramandaí RS",
+    "tel": "51995105881",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv044",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "FERREIRA INSTALADORA, VENDA DE AQUECEDORES A GÁS, MANUTENÇÃO E ASSISTÊNCIA TÉCNICA ESPECIALIZADA.",
+    "cidade": "Tramandaí RS",
+    "tel": "51986609092",
+    "desc": "Assistência Técnica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv045",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Auto Elétrica Júlio",
+    "cidade": "Tramandaí RS",
+    "tel": "51998367225",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv046",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "Marido de Aluguel Tramandaí - Gustavo Silveira",
+    "cidade": "Tramandaí RS",
+    "tel": "51981491666",
+    "desc": "Assistência Técnica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv047",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Aqui - Instalações Elétricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51997422057",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv048",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Gofesa Elétrica",
+    "cidade": "Tramandaí RS",
+    "tel": "51991128281",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv049",
+    "nicho": "obras",
+    "icon": "🏗️",
+    "nome": "Maicom Marinoski - Obras e reformas",
+    "cidade": "Tramandaí RS",
+    "tel": "51999597795",
+    "desc": "Obras e reformas",
+    "origem": "csv"
+  },
+  {
+    "id": "csv050",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "ED ELÉTRIC",
+    "cidade": "Tramandaí RS",
+    "tel": "51998856830",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv051",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletro Elétrica",
+    "cidade": "Tramandaí RS",
+    "tel": "51999342348",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv052",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Instaladora Reichert",
+    "cidade": "Tramandaí RS",
+    "tel": "51998638849",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv053",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "J.melos instalações",
+    "cidade": "Tramandaí RS",
+    "tel": "51991696777",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv054",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Gabriel Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "51983051248",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv055",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "WM Instalações",
+    "cidade": "Tramandaí RS",
+    "tel": "51998224598",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv056",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Instaladora Predial",
+    "cidade": "Tramandaí RS",
+    "tel": "5136846385",
+    "desc": "Instaladora elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv057",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletricista Matheus Silva",
+    "cidade": "Tramandaí RS",
+    "tel": "51996207341",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv058",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "100 Limites Soluções e Serviços",
+    "cidade": "Tramandaí RS",
+    "tel": "51993377676",
+    "desc": "Assistência Técnica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv059",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Luís serviços elétricos",
+    "cidade": "Tramandaí RS",
+    "tel": "51986594736",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv060",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "Eletrônica Cláudio",
+    "cidade": "Tramandaí RS",
+    "tel": "51999868976",
+    "desc": "Eletronica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv061",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "Luciano auto elétrica",
+    "cidade": "Tramandaí RS",
+    "tel": "51989097031",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv062",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Casa do Eletricista",
+    "cidade": "Tramandaí RS",
+    "tel": "5136831648",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv063",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Instaladora Elétrica Albatroz",
+    "cidade": " RS",
+    "tel": "51995402650",
+    "desc": "Instaladora elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv064",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "RW Serviços Elétricos",
+    "cidade": "Tramandaí RS",
+    "tel": "51986030889",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv065",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "SoaresTec",
+    "cidade": "Tramandaí RS",
+    "tel": "51980495800",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv066",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "SCH Energy",
+    "cidade": "Tramandaí RS",
+    "tel": "51996506760",
+    "desc": "Assistência Técnica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv067",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "LeandroWsinstalaçoesEletricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51985790195",
+    "desc": "Eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv068",
+    "nicho": "assistencia",
+    "icon": "🖥️",
+    "nome": "Tecninstal Eletro Eletrônica",
+    "cidade": "Tramandaí RS",
+    "tel": "51984081985",
+    "desc": "Eletro/Eletrônica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv069",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Eletromar",
+    "cidade": "Tramandaí RS",
+    "tel": "51991390185",
+    "desc": "eletricista",
+    "origem": "csv"
+  },
+  {
+    "id": "csv070",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Schaab Soluções Elétricas",
+    "cidade": "Tramandaí RS",
+    "tel": "51996650055",
+    "desc": "Soluções Elétricas",
+    "origem": "csv"
+  },
+  {
+    "id": "csv071",
+    "nicho": "climatizacao",
+    "icon": "❄️",
+    "nome": "Eduardo Rocha Climatização e Elétrica",
+    "cidade": "Imbé RS",
+    "tel": "51998204781",
+    "desc": "Climatizações",
+    "origem": "csv"
+  },
+  {
+    "id": "csv072",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "Auto Elétrica e Chap Litoral Japonês",
+    "cidade": "Tramandaí RS",
+    "tel": "51986342646",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv073",
+    "nicho": "eletrica",
+    "icon": "⚡",
+    "nome": "Ferreira Elétrica Automotiva",
+    "cidade": "Tramandaí RS",
+    "tel": "51996007470",
+    "desc": "",
+    "origem": "csv"
+  },
+  {
+    "id": "csv074",
+    "nicho": "hidraulica",
+    "icon": "🔧",
+    "nome": "M3 Instalação Hidráulica",
+    "cidade": "Tramandaí RS",
+    "tel": "51985145371",
+    "desc": "Instalação Hidráulica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv075",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "Auto Elétrica EletroCar Litoral",
+    "cidade": "Imbé RS",
+    "tel": "51981197894",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv076",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "R&S Auto elétrica",
+    "cidade": "Imbé RS",
+    "tel": "51981188263",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  },
+  {
+    "id": "csv077",
+    "nicho": "auto_eletrica",
+    "icon": "🔌",
+    "nome": "Secreta Car Auto Elétrica e Auto Peças",
+    "cidade": "Tramandaí RS",
+    "tel": "51985234902",
+    "desc": "auto elétrica",
+    "origem": "csv"
+  }
+];
+
+const KEY = 'sf_prospeccao_v3';
+const SF_DEMO   = 'https://benhurdt.github.io/sf-demo';
+const BIA_DEMO  = 'https://benhurdt.github.io/demo-bia';
+const LEA_DEMO  = 'https://benhurdt.github.io/demo-lea';
+const SF_VENDAS = 'https://benhurdt.github.io/servicofacil-vendas';
+const BIA_VENDAS= 'https://benhurdt.github.io/bia-vendas';
+const SITE_DEMO    = 'https://benhurdt.github.io/site-salao-modelo';
+const SITE_COMERCIO  = 'https://benhurdt.github.io/site-comercio-modelo';
+const SITE_PRESTADOR = 'https://benhurdt.github.io/site-prestador-modelo';
+const REX_DEMO       = 'https://benhurdt.github.io/demo-rex';
+const REX_VENDAS     = 'https://benhurdt.github.io/rex-vendas';
+const WPP = '5551982280117';
+
+const NICHO_COLORS = {
+  eletrica:'rgba(96,165,250,.12)',marcenaria:'rgba(180,130,60,.12)',
+  hidraulica:'rgba(60,200,200,.1)',pintura:'rgba(200,100,200,.1)',
+  informatica:'rgba(100,210,120,.1)',engenharia:'rgba(210,170,60,.1)',
+  auto_eletrica:'rgba(248,113,113,.1)',assistencia:'rgba(167,139,250,.1)',
+  obras:'rgba(251,191,36,.1)',beleza:'rgba(232,121,160,.12)',estetica:'rgba(232,121,160,.1)',outro:'rgba(156,163,175,.1)',
+};
+const NICHO_ICONS = {
+  eletrica:'⚡',marcenaria:'🪵',hidraulica:'🔧',pintura:'🖌️',
+  informatica:'💻',engenharia:'🏗️',auto_eletrica:'🔌',
+  assistencia:'🖥️',obras:'🏗️',beleza:'💇',estetica:'💅',outro:'📌',
+};
+const STATUS_LABELS = {novo:'Novo',enviado:'📤 Enviado',respondeu:'💬 Respondeu',agendou:'📅 Agendou',fechou:'✅ Fechou',descartado:'✗ Descartado'};
+const STATUS_CLS = {novo:'s-novo',enviado:'s-enviado',respondeu:'s-respondeu',agendou:'s-agendou',fechou:'s-fechou',descartado:'s-descartado'};
+
+let filtroAtual = 'todos'; // mantido para compatibilidade
+let filtroStatus = 'todos';
+let filtroNicho  = 'todos_nichos';
+let filtroCidade = 'todas_cidades';
+let buscaAtual   = '';
+
+function setBusca(val){
+  buscaAtual = val.toLowerCase().trim();
+  renderLista();
+}
+let dadosSalvos = {};
+let leadsCustom = [];
+
+function salvarDados(){
+  try{ localStorage.setItem(KEY, JSON.stringify({status:dadosSalvos,custom:leadsCustom})); }catch(e){}
+}
+function carregarDados(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY)||'{}');
+    dadosSalvos = d.status||{};
+    leadsCustom = d.custom||[];
+  }catch(e){ dadosSalvos={}; leadsCustom=[]; }
+}
+
+function todosLeads(){ return [...LEADS_ALL,...leadsCustom]; }
+function getStatus(id){ return dadosSalvos[id]?.status||'novo'; }
+function getObs(id){ return dadosSalvos[id]?.obs||''; }
+function setStatus(id,st){ if(!dadosSalvos[id]) dadosSalvos[id]={}; dadosSalvos[id].status=st; salvarDados(); renderLista(); renderKPIs(); }
+function setObs(id,obs){ if(!dadosSalvos[id]) dadosSalvos[id]={}; dadosSalvos[id].obs=obs; salvarDados(); }
+
+// FILTROS
+const STATUS_FILTROS = [
+  {k:'todos',l:'Todos'},
+  {k:'novo',l:'🔵 Novos'},
+  {k:'enviado',l:'📤 Enviados'},
+  {k:'respondeu',l:'💬 Responderam'},
+  {k:'agendou',l:'📅 Agendaram'},
+  {k:'fechou',l:'✅ Fecharam'},
+];
+
+const NICHO_FILTROS = [
+  {k:'todos_nichos',l:'Todos'},
+  {k:'eletrica',l:'⚡ Elétrica'},
+  {k:'marcenaria',l:'🪵 Marcenaria'},
+  {k:'hidraulica',l:'🔧 Hidráulica'},
+  {k:'pintura',l:'🖌️ Pintura'},
+  {k:'informatica',l:'💻 Informática'},
+  {k:'engenharia',l:'🏗️ Engenharia'},
+  {k:'auto_eletrica',l:'🔌 Auto Elétrica'},
+  {k:'assistencia',l:'🖥️ Assist. Técnica'},
+  {k:'obras',l:'🏗️ Obras'},
+  {k:'beleza',l:'💇 Beleza'},
+  {k:'estetica',l:'💅 Estética'},
+  {k:'oficina',l:'🔩 Oficina Mecânica'},
+  {k:'jardinagem',l:'🌿 Jardinagem'},
+  {k:'madeireira',l:'🪚 Madeireira'},
+  {k:'advocacia',l:'⚖️ Advocacia'},
+  {k:'emporio',l:'🛒 Empório/Armazém'},
+  {k:'lanchonete',l:'🥪 Lanchonete'},
+  {k:'restaurante',l:'🍽️ Restaurante'},
+  {k:'pizzaria',l:'🍕 Pizzaria'},
+  {k:'hamburgueria',l:'🍔 Hamburgueria'},
+  {k:'eventos',l:'🎉 Eventos'},
+  {k:'mat_construcao',l:'🧱 Mat. Construção'},
+  {k:'agropecuaria',l:'🌾 Agropecuária'},
+  {k:'pousada',l:'🏡 Pousada'},
+  {k:'imobiliaria',l:'🏠 Imobiliária'},
+  {k:'outro',l:'📌 Outro'},
+];
+
+function renderFiltros(){
+  document.getElementById('filtros-status').innerHTML = STATUS_FILTROS.map(f=>
+    `<div class="filtro${filtroStatus===f.k?' ativo':''}" onclick="setFiltroStatus('${f.k}')">${f.l}</div>`
+  ).join('');
+  document.getElementById('filtros-nicho').innerHTML = NICHO_FILTROS.map(f=>
+    `<div class="filtro${filtroNicho===f.k?' ativo':''}" onclick="setFiltroNicho('${f.k}')">${f.l}</div>`
+  ).join('');
+}
+
+function setFiltroStatus(f){
+  filtroStatus = f;
+  renderFiltros();
+  renderFiltrosCidade();
+  renderLista();
+}
+
+function setFiltroCidade(f){
+  filtroCidade = f;
+  renderFiltrosCidade();
+  renderLista();
+}
+
+function normalizarCidade(raw){
+  return raw
+    .replace(/[,\-\/].*$/,'')        // remove tudo após vírgula, traço ou barra
+    .replace(/\s*\(.*?\)\s*/g,'')  // remove parênteses
+    .replace(/\bRS\b/gi,'')          // remove RS isolado
+    .trim()
+    .toLowerCase()
+    .replace(/(?:^|\s)\S/g, ch=>ch.toUpperCase())
+    .trim();
+}
+
+function renderFiltrosCidade(){
+  const TODOS_LEADS = [...LEADS_ALL, ...leadsCustom];
+  const cidadesMap = {}; // key normalizada → label
+  TODOS_LEADS.forEach(l=>{
+    const raw = (l.cidade||'').trim();
+    if(!raw || raw.replace(/RS/gi,'').trim()==='') return;
+    const label = normalizarCidade(raw);
+    if(!label) return;
+    const key = label.toLowerCase();
+    cidadesMap[key] = label;
+  });
+  const cidades = Object.entries(cidadesMap).sort((a,b)=>a[1].localeCompare(b[1],'pt'));
+  const el = document.getElementById('filtros-cidade');
+  if(!el) return;
+  el.innerHTML = `<div class="filtro${filtroCidade==='todas_cidades'?' ativo':''}" onclick="setFiltroCidade('todas_cidades')">Todas</div>`
+    + cidades.map(([key,label])=>`<div class="filtro${filtroCidade===key?' ativo':''}" onclick="setFiltroCidade('${key}')">${label}</div>`).join('');
+}
+
+function setFiltroNicho(f){
+  filtroNicho = f;
+  renderFiltros();
+  renderLista();
+}
+
+// Mantém setFiltro para compatibilidade
+function setFiltro(f){ setFiltroStatus(f); }
+
+function getLeadsFiltrados(){
+  const todos = todosLeads();
+  const STATUS_KEYS = ['novo','enviado','respondeu','agendou','fechou','descartado'];
+  return todos.filter(l=>{
+    const st = getStatus(l.id);
+    // Filtro de status
+    if(filtroStatus!=='todos' && st!==filtroStatus) return false;
+    // Filtro de nicho
+    if(filtroNicho!=='todos_nichos' && l.nicho!==filtroNicho) return false;
+    // Busca por nome
+    if(buscaAtual && !l.nome.toLowerCase().includes(buscaAtual)
+       && !(l.cidade||'').toLowerCase().includes(buscaAtual)) return false;
+    if(filtroCidade !== 'todas_cidades' && normalizarCidade(l.cidade||'').toLowerCase() !== filtroCidade) return false;
+    return true;
+  });
+}
+
+function renderKPIs(){
+  const todos = todosLeads();
+  const env = todos.filter(l=>getStatus(l.id)==='enviado').length;
+  const resp = todos.filter(l=>['respondeu','agendou','fechou'].includes(getStatus(l.id))).length;
+  const fech = todos.filter(l=>getStatus(l.id)==='fechou').length;
+  document.getElementById('kpis').innerHTML=`
+    <div class="kpi"><div class="kpi-val" style="color:var(--text2)">${todos.length}</div><div class="kpi-label">Total</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--azul)">${env}</div><div class="kpi-label">Enviados</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--amber)">${resp}</div><div class="kpi-label">Responderam</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--verde)">${fech}</div><div class="kpi-label">Fecharam</div></div>
+  `;
+  document.getElementById('hdr-data').textContent = new Date().toLocaleDateString('pt-BR');
+}
+
+function renderLista(){
+  const leads = getLeadsFiltrados();
+  const el = document.getElementById('lista');
+  if(!leads.length){ el.innerHTML='<div class="empty"><div class="empty-icon">🔍</div>Nenhum contato neste filtro.</div>'; return; }
+  el.innerHTML = leads.map(l=>{
+    const st = getStatus(l.id);
+    const obs = getObs(l.id);
+    const temTel = l.tel && l.tel.replace(/\D/g,'').length>=10;
+    const icon = l.icon || NICHO_ICONS[l.nicho]||'📌';
+    const cor = NICHO_COLORS[l.nicho]||'rgba(156,163,175,.1)';
+    return `<div class="card" id="card-${l.id}" style="border-left:3px solid ${cor.replace('.1','1').replace('rgba','rgba').replace(/,[^,]+\)$/,',.3)')}">
+      <div class="card-top">
+        <div class="card-nicho-icon" style="background:${cor}">${icon}</div>
+        <div class="card-info">
+          <div class="card-nome">${l.nome}</div>
+          <div class="card-cidade">${l.cidade}</div>
+          ${temTel?`<div class="card-tel">📞 ${formatTel(l.tel)}</div>`:`<div class="card-tel" style="color:var(--text3)">📞 Buscar no Google Maps</div>`}
+          ${l.desc?`<div class="card-desc">${l.desc}</div>`:''}
+          ${obs?`<div class="card-obs-preview">📝 ${obs}</div>`:''}
+        </div>
+        <div class="status-badge ${STATUS_CLS[st]}" onclick="toggleSsel('${l.id}')">${STATUS_LABELS[st]}</div>
+      </div>
+      <div class="ssel" id="ssel-${l.id}">
+        ${Object.entries(STATUS_LABELS).map(([k,v])=>`<div class="s-opt ${STATUS_CLS[k]}" onclick="setStatus('${l.id}','${k}');toggleSsel('${l.id}')">${v}</div>`).join('')}
+      </div>
+      <div class="card-btns">
+        <button class="card-btn sf" onclick="abrirMsg('${l.id}','sf')" title="ServiçoFácil">⚙️ ServiçoFácil</button>
+        <button class="card-btn bia" onclick="abrirMsg('${l.id}','bia')" title="Bia">💆 Bia</button>
+        <button class="card-btn site" onclick="abrirMsg('${l.id}','site')" title="Site">🌐 Site</button>
+        ${leaBtnHtml(l)}
+        <button class="card-btn" onclick="toggleObs('${l.id}')">📝</button>
+        ${l.origem==='custom'?`<button class="card-btn" onclick="editarContato('${l.id}')" style="color:var(--amber)" title="Editar">✏️</button><button class="card-btn" onclick="excluirContato('${l.id}')" style="color:var(--verm)" title="Excluir">🗑</button>`:''}
+      </div>
+      <div class="card-obs-panel" id="obs-${l.id}">
+        <div class="obs-label">Observação</div>
+        <textarea placeholder="Anote aqui o resultado do contato, o que foi dito, próximo passo..." onchange="setObs('${l.id}',this.value)">${obs}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatTel(tel){
+  const t = tel.replace(/\D/g,'');
+  if(t.length===11) return `(${t.slice(0,2)}) ${t.slice(2,7)}-${t.slice(7)}`;
+  if(t.length===10) return `(${t.slice(0,2)}) ${t.slice(2,6)}-${t.slice(6)}`;
+  return tel;
+}
+
+function toggleSsel(id){ document.getElementById('ssel-'+id).classList.toggle('open'); }
+function toggleObs(id){
+  const el = document.getElementById('obs-'+id);
+  el.classList.toggle('open');
+  if(el.classList.contains('open')) setTimeout(()=>el.querySelector('textarea').focus(),50);
+}
+
+// MENSAGENS
+function montarMsgSF(lead){
+  const nicho = {
+    eletrica:'eletricista',marcenaria:'marceneiro',hidraulica:'encanador',
+    pintura:'pintor',informatica:'técnico de informática',engenharia:'engenheiro',
+    auto_eletrica:'auto elétrica',assistencia:'assistência técnica',obras:'prestador de serviço',
+  }[lead.nicho]||'prestador de serviço';
+  return [
+    `Oi, tudo bem?`,
+    ``,
+    `Quanto tempo você perde fazendo orçamento, recibo e ordem de serviço no WhatsApp ou no papel?`,
+    ``,
+    `Desenvolvi uma ferramenta que gera tudo isso em segundos pelo celular, inclusive PDF para enviar ao cliente.`,
+    ``,
+    `Você pode testar aqui:`,
+    `👉 ${SF_DEMO}`,
+    ``,
+    `Se fizer sentido para sua ${nicho === 'prestador de serviço' ? 'empresa' : nicho === 'auto_eletrica' ? 'auto elétrica' : 'oficina'}, me chama que explico melhor. 🙂`,
+  ].join('\n');
+}
+
+function leaBtnHtml(l){
+  if(l.nicho === 'advocacia')   return '<button class="card-btn lea" onclick="abrirMsg(\'' + l.id + '\',\'lea\')" title="Léa">⚖️ Léa</button>';
+  if(l.nicho === 'imobiliaria') return '<button class="card-btn rex" onclick="abrirMsg(\'' + l.id + '\',\'rex\')" title="Rex">🏠 Rex</button>';
+  return '';
+}
+
+function montarMsgLea(lead){
+  const nome = lead.nome.split(' ')[0];
+  const cidade = (lead.cidade||'').replace(' RS','').trim();
+  const locTxt = cidade ? 'aqui em '+cidade : 'aqui da região';
+  const nl = '\n';
+  return [
+    'Olá, '+nome+'! Tudo bem? 😊',
+    '',
+    'Pesquisando escritórios de advocacia '+locTxt+', encontrei o escritório de vocês.',
+    '',
+    'Vi que o escritório de vocês atende pelo WhatsApp. Quando está em audiência ou com um cliente, consegue responder os novos contatos na hora?',
+    '',
+    'Desenvolvi uma assistente virtual chamada *Léa* que faz a triagem inicial e agenda consultas enquanto você não está disponível.',
+    '',
+    'Posso te mostrar uma demonstração rápida?',
+    '👉 '+LEA_DEMO,
+  ].join(nl);
+}
+
+function montarMsgSite(lead){
+  const nichosComercio = ['lanchonete','restaurante','pizzaria','hamburgueria','eventos','mat_construcao','agropecuaria','pousada','armazem','emporio'];
+  const isComercio = nichosComercio.includes(lead.nicho);
+  const cidade = (lead.cidade||'').replace(' RS','').trim();
+  const linkDemo = isComercio ? SITE_COMERCIO : SITE_PRESTADOR;
+  const atividade = {
+    lanchonete:'lanchonete', restaurante:'restaurante', pizzaria:'pizzaria',
+    hamburgueria:'hamburgueria', eventos:'buffet de eventos', mat_construcao:'materiais de construção',
+    agropecuaria:'agropecuária', pousada:'pousada', armazem:'armazém', emporio:'empório',
+    eletrica:'eletricista', marcenaria:'marceneiro', hidraulica:'encanador',
+    pintura:'pintor', informatica:'técnico de informática', engenharia:'engenheiro',
+    auto_eletrica:'auto elétrica', assistencia:'assistência técnica',
+    obras:'prestador de serviço', beleza:'salão de beleza', estetica:'estética',
+  }[lead.nicho] || 'atividade';
+
+  return [
+    'Vi a ' + lead.nome + ' aqui em ' + (cidade||'sua cidade') + ' e lembrei de uma situação comum:',
+    '',
+    'Uma pessoa procura no Google por "' + atividade + ' em ' + (cidade||'sua cidade') + '", encontra outra empresa primeiro e faz a reserva sem sequer conhecer as demais opções.',
+    '',
+    'Hoje muita gente pesquisa no Google antes de entrar no Instagram ou mandar mensagem.',
+    '',
+    'Trabalho justamente ajudando empresas locais a aparecerem melhor nessas pesquisas através do Google Meu Negócio e de um site simples com fotos, localização e formas de contato.',
+    '',
+    'Posso te mostrar um exemplo?',
+    '👉 ' + linkDemo,
+  ].join('\n');
+}
+
+function montarMsgBia(lead){
+  const nome = lead.nome.split(' ')[0];
+  return [
+    'Oi, ' + nome + '! Tudo bem?',
+    '',
+    'Muitas clientes escolhem o primeiro salão que responde no WhatsApp.',
+    '',
+    'Por isso fiquei com uma dúvida:',
+    '',
+    'Quando uma cliente manda mensagem enquanto você está atendendo outra pessoa ou fora do horário comercial, quem responde?',
+    '',
+    'A Bia é uma secretária virtual que atende clientes, tira dúvidas e ajuda nos agendamentos 24 horas por dia.',
+    '',
+    'Você pode testá-la agora:',
+    '👉 ' + BIA_DEMO,
+    '',
+    'Se gostar da experiência, posso mostrar como ela funcionaria no ' + lead.nome + '.',
+  ].join('\n');
+}
+
+function montarMsgRex(lead){
+  const cidade = (lead.cidade||'').replace(' RS','').trim();
+  const locTxt = cidade ? 'em ' + cidade : 'na região';
+  return [
+    'Olá, tudo bem?',
+    '',
+    'Vi seus anúncios de imóveis ' + locTxt + ' e fiquei com uma dúvida.',
+    '',
+    'Quando alguém manda mensagem às 22h perguntando sobre um imóvel, você consegue responder na hora?',
+    '',
+    'Estou desenvolvendo uma ferramenta que faz o primeiro atendimento automaticamente e coleta os dados do interessado antes mesmo de você pegar o celular.',
+    '',
+    'Estou selecionando 3 corretores para um projeto piloto.',
+    '',
+    'Posso te mostrar uma demonstração de 2 minutos?',
+    '👉 ' + REX_VENDAS,
+  ].join('\n');
+}
+
+function abrirMsg(id, tipo){
+  const lead = todosLeads().find(l=>l.id===id);
+  if(!lead) return;
+  const temTel = lead.tel && lead.tel.replace(/\D/g,'').length>=10;
+  const msg = tipo==='sf'  ? montarMsgSF(lead)
+    : tipo==='bia' ? montarMsgBia(lead)
+    : tipo==='lea' ? montarMsgLea(lead)
+    : tipo==='rex' ? montarMsgRex(lead)
+    : montarMsgSite(lead);
+  document.getElementById('msg-titulo').textContent =
+    tipo==='sf'  ? '⚙️ ServiçoFácil — ' + lead.nome :
+    tipo==='bia' ? '💆 Bia — ' + lead.nome :
+    tipo==='lea' ? '⚖️ Léa — ' + lead.nome :
+    tipo==='rex' ? '🏠 Rex — ' + lead.nome :
+    '🌐 Site — ' + lead.nome;
+  document.getElementById('msg-sub').textContent = temTel ? `Para: ${formatTel(lead.tel)}` : 'Número não cadastrado — copie a mensagem e envie manualmente';
+  document.getElementById('msg-preview').textContent = msg;
+  const btn = document.getElementById('msg-wpp-btn');
+  if(temTel){
+    const num = lead.tel.replace(/\D/g,'');
+    const n = num.startsWith('55')?num:'55'+num;
+    btn.onclick = ()=>{
+      window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');
+      setStatus(id,'enviado');
+      fecharOverlay('modal-msg');
+      toast('WhatsApp aberto! Status → Enviado ✓');
+    };
+    btn.textContent = '📱 Abrir WhatsApp';
+    btn.disabled = false;
+  } else {
+    btn.onclick = ()=>{ navigator.clipboard?.writeText(msg); toast('Mensagem copiada!'); };
+    btn.textContent = '📋 Copiar mensagem';
+  }
+  abrirOverlay('modal-msg');
+}
+
+// FORM NOVO CONTATO
+function abrirFormNovo(){ abrirOverlay('modal-novo'); setTimeout(()=>document.getElementById('fn-nome').focus(),100); }
+
+function salvarNovoContato(){
+  const nome   = document.getElementById('fn-nome').value.trim();
+  const tel    = document.getElementById('fn-tel').value.trim().replace(/\D/g,'');
+  const cidade = document.getElementById('fn-cidade').value.trim();
+  const nicho  = document.getElementById('fn-nicho').value;
+  const desc   = document.getElementById('fn-desc').value.trim();
+  if(!nome||!cidade){ toast('Preencha nome e cidade.'); return; }
+  const editId = document.getElementById('fn-edit-id')?.value;
+  if(editId){
+    // Modo edição — atualiza lead existente
+    const idx = leadsCustom.findIndex(l=>l.id===editId);
+    if(idx>=0){
+      leadsCustom[idx] = {...leadsCustom[idx],nome,tel,cidade,nicho,
+        icon:NICHO_ICONS[nicho]||'📌',desc};
+    }
+    document.getElementById('fn-edit-id').value='';
+    document.getElementById('modal-novo-titulo').textContent='+ Novo contato';
+  } else {
+    const id = 'custom_'+Date.now();
+    const novo = {id,nicho,icon:NICHO_ICONS[nicho]||'📌',nome,cidade,tel,desc,origem:'custom'};
+    leadsCustom.push(novo);
+  }
+  salvarDados();
+  fecharOverlay('modal-novo');
+  ['fn-nome','fn-tel','fn-cidade','fn-desc'].forEach(i=>document.getElementById(i).value='');
+  renderLista(); renderKPIs(); renderFiltros();
+  toast('Contato adicionado!');
+}
+
+function excluirContato(id){
+  leadsCustom = leadsCustom.filter(l=>l.id!==id);
+  salvarDados(); renderLista(); renderKPIs();
+  toast('Contato removido');
+}
+
+// OVERLAY
+function abrirOverlay(id){ document.getElementById(id).classList.add('open'); }
+function fecharOverlay(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay,.form-overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.overlay.open,.form-overlay.open').forEach(o=>o.classList.remove('open')); });
+
+function editarContato(id){
+  const lead = leadsCustom.find(l=>l.id===id);
+  if(!lead){ toast('Contato não encontrado.'); return; }
+  document.getElementById('fn-nome').value   = lead.nome||'';
+  document.getElementById('fn-tel').value    = lead.tel||'';
+  document.getElementById('fn-cidade').value = lead.cidade||'';
+  document.getElementById('fn-nicho').value  = lead.nicho||'outro';
+  document.getElementById('fn-desc').value   = lead.desc||'';
+  document.getElementById('fn-edit-id').value= lead.id;
+  document.getElementById('modal-novo-titulo').textContent = '✏️ Editar contato';
+  abrirOverlay('modal-novo');
+  setTimeout(()=>document.getElementById('fn-nome').focus(),100);
+}
+
+function toast(msg,dur=2600){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),dur); }
+
+// INIT
+carregarDados();
+renderKPIs();
+renderFiltros();
+renderFiltrosCidade();
+renderLista();
+
+function exportarDados(){
+  const dados = { status: dadosSalvos, custom: leadsCustom, exportadoEm: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(dados, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'prospeccao_dados_' + new Date().toLocaleDateString('pt-BR').replace(/\//g,'-') + '.json';
+  a.click();
+  showToast('✅ Dados exportados com sucesso!');
+}
+
+function importarDados(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const dados = JSON.parse(e.target.result);
+      if(dados.status) dadosSalvos = dados.status;
+      if(dados.custom) leadsCustom = dados.custom;
+      salvarDados();
+      renderLista();
+      renderKPIs();
+      showToast('✅ Dados importados! ' + Object.keys(dadosSalvos).length + ' registros carregados.');
+    }catch(err){
+      showToast('❌ Erro ao importar. Verifique o arquivo.');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+</script>
+</body>
+</html>
